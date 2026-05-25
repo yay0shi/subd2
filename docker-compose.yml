@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: subd2
+    environment:
+      POSTGRES_USER: yay0shi
+      POSTGRES_PASSWORD: 159753
+      POSTGRES_DB: test
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql

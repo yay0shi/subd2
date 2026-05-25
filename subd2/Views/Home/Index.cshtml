@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Система управления заказами</h1>
+    <p class="lead">Добро пожаловать в рабочую среду!</p>
+    <hr />
+</div>
+
+<div class="container">
+    <div class="row mt-4">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="col-md-12">
+                <h3>Здравствуйте, @User.FindFirst("FullName")?.Value!</h3>
+                <p>Ваша роль в системе: <strong>@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</strong></p>
+
+                <div class="list-group mt-3">
+                    <a asp-controller="Orders" asp-action="Index" class="list-group-item list-group-item-action">
+                        📊 Перейти к списку заказов
+                    </a>
+                    @if (User.IsInRole("admin"))
+                    {
+                        <a asp-controller="Users" asp-action="Index" class="list-group-item list-group-item-action">
+                            👥 Управление пользователями (только для админа)
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-12 text-center">
+                <p>Для начала работы необходимо авторизоваться.</p>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Войти в систему</a>
+            </div>
+        }
+    </div>
+</div>
